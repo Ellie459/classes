@@ -3,23 +3,26 @@
 
 #include "media.h"
 
-//declares class music in media
-class music : public Media
+// declars class Music in media
+class Music : public Media
 {
- protected:
-  char artist[80]; //stores the artist
-  char publisher[80]; //stores the publisher
-  int duration;  //stores the duration
+protected:
+  char artist[STRINGSIZE];    // Artist
+  int duration;               // Duration
+  char publisher[STRINGSIZE]; // Publisher
 
- public:
-  //initializes music object with title, year, publisher, artist, and duration
-  music(const char t[80], int y, const char p[80], const char a[80], int d);
-  const char* getpublisher(); //gets the publisher
-  const char* getartist(); //gets the artist
-  int getduration(); //gets the duration
-  void printMusic(); //prints out the detail of music
+public:
+  // initializes Music object with title, artist, year, duration and publisher
+  Music(char *newtitle, char *newartist, int newyear, int newduration, char *newpublisher);
+  ~Music() override;
 
-  virtual ~music();
+  //gets the artist, duration and publisher
+  char *getArtist(void);
+  int getDuration(void);
+  char *getPublisher(void);
+
+  //prints the detail of the specific media
+  void printDetails(void) override;
 };
 
 #endif

@@ -3,23 +3,26 @@
 
 #include "media.h"
 
-class movies : public Media
+// declars class Movies in media
+class Movies : public Media
 {
- protected:
-  char director[80]; //stores the name of director
-  int duration; //stores how long the movie is
-  int rating; //stores the rating of movie
+protected:
+  char director[STRINGSIZE];  // Director
+  int duration;               // Duration
+  int rating;                 // Rating
 
- public:
-  //initialize a new movie object
-  movies(const char t[80], int y, const char di[80], int d, int r);
-  const char* getdirector(); //return the director's name
-  int getduration();  //return the duration of movie
-  int getrating();  //return the rating of movie
-  void printMovies(); // prints out the details of this movie
+public:
+  // initializes Movies object with title, director, year, duration and rating
+  Movies(char *newtitle, char *newdirector, int newyear, int newduration, int newrating);
+  ~Movies() override;
 
-  virtual ~movies();
+  //gets the artist, duration and publisher
+  char *getDirector(void);
+  int getDuration(void);
+  int getRating(void);
 
+  //prints the detail of the specific media
+  void printDetails (void) override;
 };
 
 #endif

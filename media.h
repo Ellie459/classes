@@ -1,6 +1,14 @@
+#include <vector>
+#include <iostream>
+#include <cstring>
+
+using namespace std;
+
 // checks and define media_h
 #ifndef MEDIA_H
 #define MEDIA_H
+
+#define STRINGSIZE 20
 
 // declares class media
 class Media
@@ -8,16 +16,19 @@ class Media
  // protected variables
  protected:
   int year; //stores the year released
-  char title[80];
+  char title[STRINGSIZE];
 
  public:
   // initializes media object with the title and year
- Media(const char t[80], int y);
+ Media(char *newtitle, int newyear);
+  virtual ~Media();
+
+  
   //gets the title and the year
-  const char* gettitle();
-  int getyear();
+  char* getTitle(void);
+  int getYear(void);
   //prints the detail of the specific media
-  void printDetails();
+  virtual void printDetails(void);
 };
 
 #endif

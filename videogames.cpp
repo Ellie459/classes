@@ -1,36 +1,31 @@
-#include <iostream>
-#include <cstring>
 #include "videogames.h"
 
-using namespace std;
-
-//gets the title, year, publisher, and rating from user
-videogames::videogames(const char t[80], int y, const char p[80], int r) : Media(t, y)
+// gets the title and the year published from user
+Videogames::Videogames(char *newtitle, int newyear, char *newpublisher, int newrating) : Media(newtitle, newyear)
 {
-  strcpy(publisher, p);
-  publisher[79] = '\0';
-  rating = r;
+  strcpy(publisher, newpublisher);
+  rating = newrating;
 }
 
-//returns publisher
-const char* videogames::getpublisher()
+// returns the pubsher from user
+char *Videogames::getPublisher(void)
 {
   return publisher;
 }
 
-//returns rating
-int videogames::getrating()
+//returns the rating from user
+int Videogames::getRating()
 {
   return rating;
 }
 
-//prints out the publisher and rating of the videogame
-void videogames::printVideoGames()
+//prints the detail of videogames class
+void Videogames::printDetails()
 {
-  cout << "Publisher: " << publisher << ", rating: " << rating << endl;
+  cout << "Title: " << title << ", year: " << year << ", publisher: " << publisher << ", rating: " << rating << endl;
 }
 
-videogames::~videogames()
+//dectructor
+Videogames::~Videogames()
 {
-  cout << "Deleting " << title << endl;
 }

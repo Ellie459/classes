@@ -1,25 +1,20 @@
-#include <iostream>
-#include <cstring>
 #include "media.h"
 
-using namespace std;
-
 // gets the title and the year published from user
-Media::Media(const char t[80], int y)
+Media::Media(char *newtitle, int newyear)
 {
-  strcpy(title, t);
-  title[79] = '\0';
-  year = y;
+  strcpy(title, newtitle);
+  year = newyear;
 }
 
 // returns the title entered from user
-const char* Media::gettitle()
+char *Media::getTitle(void)
 {
   return title;
 }
 
 //returns the year published from user
-int Media::getyear()
+int Media::getYear()
 {
   return year;
 }
@@ -28,4 +23,11 @@ int Media::getyear()
 void Media::printDetails()
 {
   cout << "Title: " << title << ", year: " << year << endl;
+}
+
+
+//destructor
+Media::~Media()
+{
+  cout << title << " has been deleted" << endl;
 }

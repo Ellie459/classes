@@ -1,42 +1,38 @@
-#include <iostream>
-#include <cstring>
 #include "movies.h"
 
-using namespace std;
-
-//gets the title, year published, director, duration, and rating from user
-movies::movies(const char t[80], int y, const char di[80], int d, int r) : Media(t, y)
+// gets the title and the year published from user
+Movies::Movies(char *newtitle, char *newdirector, int newyear, int newduration, int newrating) : Media(newtitle, newyear)
 {
-  strcpy(director, di);
-  duration = d;
-  rating = r;
+  strcpy(director, newdirector);
+  duration = newduration;
+  rating = newrating;
 }
 
-// returns the director
-const char* movies::getdirector()
+// returns the director from user
+char *Movies::getDirector(void)
 {
   return director;
 }
 
-// returns the duration of movie
-int movies::getduration()
+//returns the duration from user
+int Movies::getDuration()
 {
   return duration;
 }
 
-// returns the rating of movie
-int movies::getrating()
+// returns the rating from user
+int Movies::getRating(void)
 {
   return rating;
 }
 
-//prints out the director, duration, and rating of the movie
-void movies::printMovies()
+//prints the detail of movies class
+void Movies::printDetails()
 {
-  cout << "Director: " << director << ", duration: " << duration << ", rating: " << rating << endl;
+  cout << "Title: " << title << "Director: " << director << ", year: " << year << ", duration: " << duration << ", rating: " << rating << endl;
 }
 
-movies::~movies()
+//destructor, detroys an object
+Movies::~Movies()
 {
-  cout << "Deleting " << title << endl;
 }

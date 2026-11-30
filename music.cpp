@@ -1,42 +1,40 @@
-#include <iostream>
-#include <cstring>
 #include "music.h"
 
-using namespace std;
-
-//gets and creates music with title, year, publisher, artist, and duration
-music::music(const char t[80], int y, const char p[80], const char a[80], int d) : Media(t, y)
+// gets the title and the year published from user
+Music::Music(char *newtitle, char *newartist, int newyear, int newduration, char *newpublisher) : Media(newtitle, newyear)
 {
-  strcpy(publisher, p);
-  strcpy(artist, a);
-  duration = d;
+  strcpy(artist, newartist);
+  duration = newduration;
+  strcpy(publisher, newpublisher);
 }
 
-// returns the publisher entered by the user
-const char* music::getpublisher()
-{
-  return publisher;
-}
-
-//returns the artist
-const char* music::getartist()
+// returns the artist from user
+char *Music::getArtist(void)
 {
   return artist;
 }
 
-//returns the duration
-int music::getduration()
+//returns the duration from user
+int Music::getDuration()
 {
   return duration;
 }
 
-//prints out the publisher, artist, and duration of the music
-void music::printMusic()
+// returns the publisher from user
+char *Music::getPublisher(void)
 {
-  cout << "Publisher: " << publisher << ", artist: " << artist << ", duration: " << duration << endl;
+  return publisher;
 }
 
-music::~music()
+//prints the detail of music class
+void Music::printDetails()
 {
-  cout << "Deleting " << title << endl;
+  cout << "Title: " << title << "Artist: " << artist << ", year: " << year << ", duration: " << duration << ", publisher: " << publisher << endl;
+  cout << endl;
+}
+
+
+//destructor
+Music::~Music()
+{
 }
